@@ -12,9 +12,10 @@ export {
   forbidden,
   matches,
   json,
+  check,
   tone,
   factualConsistency,
   noHallucination,
   rubric,
 } from './checks';
-export type { EvalCase, Check, CheckResult } from './types';
+export type { EvalCase, Check, CheckResult, EvalContext } from './types';

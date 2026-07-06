@@ -151,6 +151,39 @@ export function matches(re: RegExp, opts: { negate?: boolean } = {}): Determinis
   };
 }
 
+/**
+ * Escape hatch for arbitrary domain logic — the key to testing GENERATIVE
+ * output, where "correct" is a set of properties, not one expected string. The
+ * predicate returns a boolean (or `{ passed, detail }` for a richer message);
+ * a thrown error becomes a clean failure rather than aborting the run.
+ *
+ *   check('answer-key-is-correct', (out) => everyQuestionSolvesTo(out))
+ */
+export function check(
+  name: string,
+  fn: (output: string, ctx: EvalContext) => boolean | { passed: boolean; detail: string },
+): DeterministicCheck {
+  return {
+    kind: 'deterministic',
+    name,
+    run(output, ctx) {
+      try {
+        const result = fn(output, ctx);
+        const passed = typeof result === 'boolean' ? result : result.passed;
+        const detail =
+          typeof result === 'boolean'
+            ? passed
+              ? 'ok'
+              : 'predicate returned false'
+            : result.detail;
+        return passed ? pass(name, detail) : fail(name, detail);
+      } catch (err) {
+        return fail(name, `threw: ${(err as Error).message}`);
+      }
+    },
+  };
+}
+
 type JsonType = 'string' | 'number' | 'boolean' | 'object' | 'array';
 
 /** Valid JSON, optionally conforming to a flat field→type schema. */

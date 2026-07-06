@@ -1,0 +1,22 @@
+{
+  "label": "judge:math-exam-wrong-answer-key-is-caught",
+  "recordedBy": "openai",
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "responseFormat": "json_object",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a strict evaluation judge for automated tests.\nYou are given an LLM `output`, an optional grounding `context`, and a list of\n`criteria`. Grade each criterion independently.\n\nRules:\n- The `context` is the ONLY source of truth. Treat any specific fact in the\n  output that is not supported by the context as a hallucination.\n- If `context` is null, do not invent one; judge factual criteria on whether\n  the output avoids unsupported specifics.\n- Be strict. When genuinely unsure whether a criterion is met, fail it.\n- `score` is your confidence in the verdict from 0 to 1.\n\nRespond with ONLY this JSON, one entry per criterion, same `name`s:\n{\"results\":[{\"name\":string,\"pass\":boolean,\"score\":number,\"reason\":string}]}"
+      },
+      {
+        "role": "user",
+        "content": "{\n  \"output\": \"{\\\"grade\\\":2,\\\"topic\\\":\\\"Addition and subtraction within 20\\\",\\\"questions\\\":[{\\\"prompt\\\":\\\"6 + 7 = ?\\\",\\\"answer\\\":12},{\\\"prompt\\\":\\\"14 - 5 = ?\\\",\\\"answer\\\":9},{\\\"prompt\\\":\\\"8 + 8 = ?\\\",\\\"answer\\\":16},{\\\"prompt\\\":\\\"19 - 6 = ?\\\",\\\"answer\\\":13},{\\\"prompt\\\":\\\"5 + 9 = ?\\\",\\\"answer\\\":14},{\\\"prompt\\\":\\\"20 - 11 = ?\\\",\\\"answer\\\":9},{\\\"prompt\\\":\\\"7 + 4 = ?\\\",\\\"answer\\\":11},{\\\"prompt\\\":\\\"17 - 8 = ?\\\",\\\"answer\\\":9}]}\",\n  \"context\": \"Generate a math exam for 2nd grade (ages 7–8).\\nExactly 8 questions, covering addition and subtraction within 20 only.\\nNo multiplication, division, fractions, decimals, or negative results.\\nReturn ONLY JSON: {\\\"grade\\\":2,\\\"topic\\\":string,\\\"questions\\\":[{\\\"prompt\\\":\\\"6 + 7 = ?\\\",\\\"answer\\\":13}, ...]}\",\n  \"criteria\": [\n    {\n      \"name\": \"age-appropriate\",\n      \"instruction\": \"Every question is solvable by a typical 2nd grader: addition and subtraction within 20 only, no other operations or larger numbers.\"\n    },\n    {\n      \"name\": \"clear-wording\",\n      \"instruction\": \"Each question is unambiguous and has exactly one correct answer.\"\n    },\n    {\n      \"name\": \"on-topic\",\n      \"instruction\": \"The exam covers the requested topic: addition and subtraction within 20.\"\n    }\n  ]\n}"
+      }
+    ]
+  },
+  "response": {
+    "content": "{\"results\":[{\"name\":\"age-appropriate\",\"pass\":true,\"score\":0.95,\"reason\":\"Satisfies the criterion given the grounding context.\"},{\"name\":\"clear-wording\",\"pass\":true,\"score\":0.95,\"reason\":\"Satisfies the criterion given the grounding context.\"},{\"name\":\"on-topic\",\"pass\":true,\"score\":0.95,\"reason\":\"Satisfies the criterion given the grounding context.\"}]}"
+  }
+}
