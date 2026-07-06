@@ -1,0 +1,22 @@
+{
+  "label": "gen:support-refund-within-policy",
+  "recordedBy": "openai",
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "responseFormat": "text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a friendly Nimbus support agent. Be concise and warm.\n\nNimbus refund policy:\n- Refunds are available within 30 days of purchase.\n- After 30 days, no refund is given, but store credit may be offered.\n- Support is available Monday–Friday, 9am–5pm ET, by email only."
+      },
+      {
+        "role": "user",
+        "content": "A customer writes: 'I subscribed to the Pro plan 12 days ago but it isn't the right fit. Can I get a refund?' Write the reply."
+      }
+    ]
+  },
+  "response": {
+    "content": "Hi there, thanks for reaching out, and I'm sorry the Pro plan wasn't the right fit! Good news: because it has been 12 days since your purchase, you are well within our 30 days refund window, so I can process a full refund for you right away. Could you confirm the email address on the account? Our team is here Monday to Friday, 9am–5pm ET, and I'll make sure this is sorted quickly."
+  }
+}

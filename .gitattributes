@@ -1,0 +1,3 @@
+# Text stored LF. Cassettes are JSON and diff cleanly, so they're kept as text.
+* text=auto eol=lf
+package-lock.json -diff

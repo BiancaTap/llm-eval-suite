@@ -1,0 +1,18 @@
+{
+  "label": "gen:summary-faithful-to-source",
+  "recordedBy": "openai",
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "responseFormat": "text",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summarize the following product note in two sentences, in a neutral tone:\n\nNimbus 3.0 was released on June 2, 2026. The update adds automatic anomaly detection and cuts average query latency to 142 milliseconds. It is available to all paid plans at no extra cost."
+      }
+    ]
+  },
+  "response": {
+    "content": "Nimbus 3.0, released on June 2, 2026, introduces automatic anomaly detection and reduces average query latency to 142 milliseconds. The update is available to all paid plans at no additional cost."
+  }
+}

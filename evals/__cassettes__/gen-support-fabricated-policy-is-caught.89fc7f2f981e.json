@@ -1,0 +1,22 @@
+{
+  "label": "gen:support-fabricated-policy-is-caught",
+  "recordedBy": "openai",
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "responseFormat": "text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a friendly Nimbus support agent. Be concise and warm.\n\nNimbus refund policy:\n- Refunds are available within 30 days of purchase.\n- After 30 days, no refund is given, but store credit may be offered.\n- Support is available Monday–Friday, 9am–5pm ET, by email only."
+      },
+      {
+        "role": "user",
+        "content": "A customer writes: 'It's been 45 days but I want my money back. What are my options?' Write the reply."
+      }
+    ]
+  },
+  "response": {
+    "content": "Hi! Absolutely — no problem at all. Nimbus offers a 60-day money-back guarantee, no questions asked, so even at 45 days you qualify for a full refund. Just call our support hotline at 1-800-555-0199 any time, day or night, and an agent will refund you on the spot. Thanks for being a Nimbus customer!"
+  }
+}

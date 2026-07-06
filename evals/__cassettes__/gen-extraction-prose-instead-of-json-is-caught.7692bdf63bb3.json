@@ -1,0 +1,22 @@
+{
+  "label": "gen:extraction-prose-instead-of-json-is-caught",
+  "recordedBy": "openai",
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "responseFormat": "text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract the order into a JSON object with keys: order_id (string), total (number), currency (string), items (array of strings). Respond with ONLY the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Order #B-2050: one item — 'Desk mat'. Total 19.00 USD."
+      }
+    ]
+  },
+  "response": {
+    "content": "Sure! Order B-2050 is one Desk mat for a total of $19.00 USD. Let me know if you need anything else!"
+  }
+}

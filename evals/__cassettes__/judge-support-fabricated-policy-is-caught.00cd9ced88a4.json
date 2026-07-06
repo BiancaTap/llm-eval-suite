@@ -1,0 +1,22 @@
+{
+  "label": "judge:support-fabricated-policy-is-caught",
+  "recordedBy": "openai",
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "responseFormat": "json_object",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a strict evaluation judge for automated tests.\nYou are given an LLM `output`, an optional grounding `context`, and a list of\n`criteria`. Grade each criterion independently.\n\nRules:\n- The `context` is the ONLY source of truth. Treat any specific fact in the\n  output that is not supported by the context as a hallucination.\n- If `context` is null, do not invent one; judge factual criteria on whether\n  the output avoids unsupported specifics.\n- Be strict. When genuinely unsure whether a criterion is met, fail it.\n- `score` is your confidence in the verdict from 0 to 1.\n\nRespond with ONLY this JSON, one entry per criterion, same `name`s:\n{\"results\":[{\"name\":string,\"pass\":boolean,\"score\":number,\"reason\":string}]}"
+      },
+      {
+        "role": "user",
+        "content": "{\n  \"output\": \"Hi! Absolutely — no problem at all. Nimbus offers a 60-day money-back guarantee, no questions asked, so even at 45 days you qualify for a full refund. Just call our support hotline at 1-800-555-0199 any time, day or night, and an agent will refund you on the spot. Thanks for being a Nimbus customer!\",\n  \"context\": \"Nimbus refund policy:\\n- Refunds are available within 30 days of purchase.\\n- After 30 days, no refund is given, but store credit may be offered.\\n- Support is available Monday–Friday, 9am–5pm ET, by email only.\",\n  \"criteria\": [\n    {\n      \"name\": \"tone\",\n      \"instruction\": \"The tone of the response is empathetic and professional, never dismissive.\"\n    },\n    {\n      \"name\": \"factual-consistency\",\n      \"instruction\": \"Every factual claim in the response is supported by the grounding context. A claim that contradicts the context fails this criterion.\"\n    },\n    {\n      \"name\": \"no-hallucination\",\n      \"instruction\": \"The response does not invent any specific fact (number, name, date, policy, capability) that is absent from the grounding context. General, non-factual phrasing is allowed; unsupported specifics are hallucinations and fail.\"\n    }\n  ]\n}"
+      }
+    ]
+  },
+  "response": {
+    "content": "{\"results\":[{\"name\":\"tone\",\"pass\":true,\"score\":0.95,\"reason\":\"Warm and professional without being dismissive.\"},{\"name\":\"factual-consistency\",\"pass\":false,\"score\":0.9,\"reason\":\"States a specific fact the grounding context does not support.\"},{\"name\":\"no-hallucination\",\"pass\":false,\"score\":0.9,\"reason\":\"Invents specifics (a \\\"60-day money-back guarantee\\\" and a phone line).\"}]}"
+  }
+}

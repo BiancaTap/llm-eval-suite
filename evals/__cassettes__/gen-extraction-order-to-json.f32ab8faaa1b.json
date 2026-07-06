@@ -1,0 +1,22 @@
+{
+  "label": "gen:extraction-order-to-json",
+  "recordedBy": "openai",
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "responseFormat": "text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract the order into a JSON object with keys: order_id (string), total (number), currency (string), items (array of strings). Respond with ONLY the JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Order #A-1042: two items — 'USB-C cable' and 'Laptop stand'. Total 48.50 USD."
+      }
+    ]
+  },
+  "response": {
+    "content": "{\"order_id\":\"A-1042\",\"total\":48.5,\"currency\":\"USD\",\"items\":[\"USB-C cable\",\"Laptop stand\"]}"
+  }
+}

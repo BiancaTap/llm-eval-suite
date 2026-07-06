@@ -1,0 +1,21 @@
+node_modules/
+
+# Generated run artifacts (the report is rebuilt every run).
+reports/
+
+# Never commit real keys. Cassettes are committed; the key that recorded them is not.
+.env
+.env.local
+
+*.log
+npm-debug.log*
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+*.swp
+
+# Local Claude Code / editor settings
+.claude/settings.local.json
